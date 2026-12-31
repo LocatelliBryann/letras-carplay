@@ -159,15 +159,14 @@ struct LyricsCard: View {
         .padding(pad(12))
     }
 
-    /// Song line, current lyric, next lyric (dim), and the bar.
+    /// Song line, current lyric, next lyric (dim), and the bar. Short of space the next lyric goes first: the song stays.
     private var detailed: some View {
         let gap = pad(small ? 3 : 5), size: CGFloat = small ? 22 : 23
         return VStack(alignment: stack, spacing: gap) {
             ViewThatFits(in: .vertical) {
                 VStack(alignment: stack, spacing: gap) { songInfo; line(state.current, size: size); nextLine(15) }
-                VStack(alignment: stack, spacing: gap) { line(state.current, size: size); nextLine(15) }
-                line(state.current, size: size)
-                shrinking(state.current, size: size)
+                VStack(alignment: stack, spacing: gap) { songInfo; line(state.current, size: size) }
+                VStack(alignment: stack, spacing: gap) { songInfo; shrinking(state.current, size: size) }
             }
             progress(0.8)
         }
@@ -245,7 +244,7 @@ struct LyricsCard: View {
     }
 
     private func infoText(_ text: String) -> some View {
-        Text(text).font(.system(size: small ? 10 : 11, weight: .medium)).foregroundStyle(ink.opacity(0.6)).lineLimit(1)
+        Text(text).font(.system(size: small ? 12 : 11, weight: .medium)).foregroundStyle(ink.opacity(0.6)).lineLimit(1)
     }
 
     /// A lyric line in the chosen font, size, spacing, case, colour and shadow. Letters may squeeze slightly
