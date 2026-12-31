@@ -17,6 +17,7 @@ struct SettingsView: View {
     @AppStorage("keepAliveAudio") private var keepAliveAudio = true
     @AppStorage("keepAliveLocation") private var keepAliveLocation = true
     @AppStorage("cardStyle") private var savedStyle: Data?
+    @AppStorage("spotifyClientID") private var spotifyClientID = ""
     @State private var appleMusic = MPMediaLibrary.authorizationStatus()
     @State private var error: String?
     @State private var confirmDisconnect = false
@@ -26,6 +27,9 @@ struct SettingsView: View {
             Section {
                 LabeledContent("Spotify", value: engine.spotify.connected ? "Connected" : "Not connected")
                 if !engine.spotify.connected {
+                    TextField("Spotify Client ID", text: $spotifyClientID)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
                     Button("Connect Spotify") { Task { error = await engine.spotify.login(with: webAuthenticationSession) } }
                 } else {
                     if !engine.spotify.canReadLibrary {
@@ -45,7 +49,7 @@ struct SettingsView: View {
             } header: {
                 Text("Music")
             } footer: {
-                Text("Spotify needs a Premium account. Apple Music needs no login.")
+                Text("Spotify needs a Premium account and the Client ID of your own app at developer.spotify.com/dashboard. Apple Music needs no login.")
             }
 
             Section {

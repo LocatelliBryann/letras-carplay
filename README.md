@@ -1,3 +1,26 @@
+# Letras CarPlay
+
+Cópia do [Lyrics Dash](https://github.com/ispa21/car-lyrics), de Ishan Patil (licença MIT), ajustada para compilar no GitHub Actions e instalar pelo Windows, sem Mac.
+
+**O que muda em relação ao original**
+- O GitHub Actions gera o `LetrasCarPlay.ipa` a cada alteração e publica em [Releases](../../releases/latest).
+- O Client ID do Spotify é colado no app, em Settings, sem precisar recompilar.
+- O compartilhamento de dados entre o app e o widget não depende mais do time que assina (ainda não testado com o Sideloadly).
+
+**Instalar pelo Windows**
+1. Baixe o `LetrasCarPlay.ipa` em [Releases](../../releases/latest).
+2. Com o iPhone no cabo, abra o arquivo no [Sideloadly](https://sideloadly.io) e assine com um Apple ID gratuito.
+3. No iPhone, confie no Apple ID em Ajustes > Geral > VPN e Gerenciamento de Dispositivo e ligue o Modo de Desenvolvedor em Ajustes > Privacidade e Segurança.
+4. Repita a cada 7 dias, que é o prazo da assinatura gratuita.
+
+**Ligar o Spotify (Premium)**
+1. Em [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard), crie um app com Redirect URI `lyricsdash://callback` e a opção Web API.
+2. Copie o Client ID, cole em Settings no app e toque em Connect Spotify.
+
+O texto original vem a seguir.
+
+---
+
 # Lyrics Dash
 
 Synced, line-by-line lyrics on your **CarPlay** screen, for Spotify and Apple Music. It uses an iOS 26+ Live Activity, so it needs no CarPlay entitlement from Apple. The same card shows on the Lock Screen, the Dynamic Island and in widgets.

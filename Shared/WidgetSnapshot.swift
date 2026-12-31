@@ -64,14 +64,13 @@ struct WidgetSnapshot: Codable {
 
 /// One keychain item the app and widget can both read. A free Apple ID can't use App Groups, but its signing
 /// profile allows any keychain access group under the team, so both targets list the same one in their entitlements.
+/// The group isn't named here: iOS then uses the first one each target was signed with, which keeps working when a
+/// sideloading tool re-signs the app under another team.
 enum SharedKeychain {
-    /// "<team>.com.ishanpatil.lyricsdash.shared", put in both targets' Info.plist from the build settings.
-    private static let group = Bundle.main.object(forInfoDictionaryKey: "SharedKeychainGroup") as? String ?? ""
-
     /// `account` names the item: "snapshot" for the widget, others for diagnostics (see DrawProbe).
     private static func query(_ account: String) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "LyricsDash.widget",
-         kSecAttrAccount as String: account, kSecAttrAccessGroup as String: group]
+         kSecAttrAccount as String: account]
     }
 
     static func write(_ data: Data?, account: String = "snapshot") {

@@ -107,7 +107,7 @@ struct HomeView: View {
         }
         .onChange(of: status.text) { if engine.running != nil { AccessibilityNotification.Announcement(status.text).post() } }
         #if DEBUG
-        // Screenshots from the command line: simctl launch <device> com.ishanpatil.lyricsdash -demo YES -screen settings
+        // Screenshots from the command line: simctl launch <device> com.bryannlocatelli.letrascarplay -demo YES -screen settings
         .task {
             if UserDefaults.standard.bool(forKey: "demo"), engine.running == nil { await engine.start(.demo) }
             if let route = UserDefaults.standard.string(forKey: "screen").flatMap(Route.init) { path = [route] }

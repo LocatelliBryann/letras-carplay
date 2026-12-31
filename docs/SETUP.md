@@ -31,7 +31,7 @@ Lyrics Dash shows synced lyrics on CarPlay as a Live Activity. It works with Spo
 ```sh
 cp Local.xcconfig.example Local.xcconfig
 ```
-Fill in `DEVELOPMENT_TEAM` (your Apple team ID) and, for Spotify, `SPOTIFY_CLIENT_ID`. `Local.xcconfig` is gitignored, so these never get committed. Then run `xcodegen`. If Xcode says the bundle ID is taken, change `bundleIdPrefix` and every `com.ishanpatil` in `project.yml` to your own reverse-domain name.
+Fill in `DEVELOPMENT_TEAM` (your Apple team ID) and, for Spotify, `SPOTIFY_CLIENT_ID`. `Local.xcconfig` is gitignored, so these never get committed. Then run `xcodegen`. If Xcode says the bundle ID is taken, change `bundleIdPrefix` and every `com.bryannlocatelli` in `project.yml` to your own reverse-domain name.
 
 ## 2. Prepare an iPhone (once per phone)
 1. **Check the model and iOS version:** Settings → General → About. It needs an iPhone 11 or newer.

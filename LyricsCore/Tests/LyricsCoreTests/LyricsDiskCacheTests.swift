@@ -18,6 +18,6 @@ import Testing
         cache.save(.init(lrc: "b", instrumental: true), for: "am/1234")
         #expect(cache.load("am:1234")?.lrc == "a")
         #expect(cache.load("am/1234")?.instrumental == true)
-        #expect(cache.file(for: "am:1234").deletingLastPathComponent().standardizedFileURL == folder.standardizedFileURL)
+        #expect(cache.file(for: "am:1234").deletingLastPathComponent().standardizedFileURL.path == folder.standardizedFileURL.path)
     }
 }

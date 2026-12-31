@@ -11,7 +11,7 @@ enum SpotifyError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingClientID: "Add your Spotify Client ID to Local.xcconfig first (see README)"
+        case .missingClientID: "Add your Spotify Client ID in Settings first."
         case .notConnected: "Not connected. Tap Connect Spotify."
         case .login(let reason): "Spotify login failed: \(reason)"
         case .rateLimited(let seconds): "Rate limited by Spotify; retrying in \(seconds) s"
@@ -24,9 +24,12 @@ enum SpotifyError: LocalizedError {
 /// Spotify Web API with PKCE login (no client secret on the phone).
 @MainActor @Observable
 final class Spotify {
-    /// developer.spotify.com/dashboard → your app → Settings → Client ID. Not a secret, but it's yours: put it in
-    /// Local.xcconfig as SPOTIFY_CLIENT_ID (project.yml passes it to Info.plist).
-    static let clientID = Bundle.main.object(forInfoDictionaryKey: "SpotifyClientID") as? String ?? ""
+    /// developer.spotify.com/dashboard → your app → Settings → Client ID. Not a secret, but it's yours: paste it in the
+    /// app's Settings, or build it in through Local.xcconfig as SPOTIFY_CLIENT_ID (project.yml passes it to Info.plist).
+    static var clientID: String {
+        let typed = (UserDefaults.standard.string(forKey: "spotifyClientID") ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        return typed.isEmpty ? Bundle.main.object(forInfoDictionaryKey: "SpotifyClientID") as? String ?? "" : typed
+    }
     /// Must be added exactly like this under Redirect URIs in the same dashboard app.
     static let redirectURI = "lyricsdash://callback"
     /// The library ones let the Offline lyrics screen read Liked Songs and playlists. A login from before they were

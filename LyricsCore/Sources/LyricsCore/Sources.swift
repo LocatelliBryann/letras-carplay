@@ -142,12 +142,13 @@ public enum LRCLIB {
     /// The closest-duration result with synced lyrics whose title and artist match.
     public static func best(_ records: [Record], for track: NowPlaying) -> Record? {
         let title = key(simplify(track.title)), artist = key(track.artist)
+        func gap(_ record: Record) -> Int { abs(Int((record.duration ?? 0) * 1000) - track.durationMs) }
         return records
             .filter { !($0.syncedLyrics ?? "").isEmpty }
             .filter { key(simplify($0.trackName ?? "")) == title }
             .filter { let other = key($0.artistName ?? ""); return other.contains(artist) || artist.contains(other) }
-            .filter { abs(Int(($0.duration ?? 0) * 1000) - track.durationMs) <= 3000 }
-            .min { abs(Int(($0.duration ?? 0) * 1000) - track.durationMs) < abs(Int(($1.duration ?? 0) * 1000) - track.durationMs) }
+            .filter { gap($0) <= 3000 }
+            .min { gap($0) < gap($1) }
     }
 
     /// "Song - Remastered 2011" / "Song (feat. X)" → "Song". Spotify decorates titles; LRCLIB usually doesn't.
