@@ -1,0 +1,22 @@
+name: Prévia
+on:
+  push:
+    branches: [previa]
+    paths-ignore: ['previa/previa.png']
+permissions:
+  contents: write
+jobs:
+  previa:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          SDK=$(xcrun --sdk iphonesimulator --show-sdk-path)
+          xcrun swiftc -swift-version 6 -sdk "$SDK" -target arm64-apple-ios26.0-simulator Shared/*.swift previa/main.swift -o /tmp/previa-bin
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID"
+          xcrun simctl spawn "$UDID" /tmp/previa-bin /tmp/previa.png
+          cp /tmp/previa.png previa/previa.png
+          git config user.name "Bryann Locatelli"; git config user.email "90327744+LocatelliBryann@users.noreply.github.com"
+          git add previa/previa.png; git commit -qm "Prévia"; git push -q
