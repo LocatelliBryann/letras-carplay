@@ -9,6 +9,9 @@ struct LyricsCard: View {
     var stale = false
     /// False for the live widget, which stacks transparent cards on one shared backdrop.
     var drawsBackdrop = true
+    /// CarPlay's widget is about twice as tall as the dashboard card, so it has its own layout: the song always shows,
+    /// and the lyric takes the rest.
+    var carPlayWidget = false
 
     private var style: CardStyle { state.style }
     private var ink: Color { style.ink(art: state.art).color }
@@ -18,7 +21,9 @@ struct LyricsCard: View {
     var body: some View {
         VStack(spacing: 0) {
             Group {
-                if state.instrumental, state.lyrics == .synced {
+                if carPlayWidget {
+                    songAndLyric
+                } else if state.instrumental, state.lyrics == .synced {
                     instrumental
                 } else {
                     switch style.layout {
@@ -137,6 +142,21 @@ struct LyricsCard: View {
             if state.lyrics == .synced { progress(0.7) }
         }
         .padding(pad(small ? 8 : 10))
+    }
+
+    /// The CarPlay widget: song and artist, the current lyric as big as it fits, the next line (dim) and the bar.
+    private var songAndLyric: some View {
+        VStack(alignment: stack, spacing: pad(4)) {
+            line(state.title, size: 16).lineLimit(1).minimumScaleFactor(0.7)
+            optional(state.artist, 12, 0.7).lineLimit(1).minimumScaleFactor(0.8)
+            line(state.instrumental ? "…" : headline, size: 34, brightness: state.lyrics == .synced ? 1 : 0.5)
+                .lineLimit(5)
+                .minimumScaleFactor(0.3)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: fill)
+            if state.lyrics == .synced { nextLine(13).lineLimit(2).minimumScaleFactor(0.8) }
+            progress(0.8)
+        }
+        .padding(pad(12))
     }
 
     /// Song line, current lyric, next lyric (dim), and the bar.

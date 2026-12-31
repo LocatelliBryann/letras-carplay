@@ -27,7 +27,7 @@ struct LyricsWidget: Widget {
 struct LyricsCarPlayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "LyricsCarPlayWidget", provider: LyricsTimeline(carPlay: true)) { entry in
-            LyricsWidgetView(entry: entry)
+            LyricsWidgetView(entry: entry, carPlay: true)
         }
         .configurationDisplayName("Lyrics for CarPlay")
         .description("Synced lyrics on CarPlay's widgets page. Set its timing in Lyrics Dash.")
@@ -130,6 +130,7 @@ struct LiveLyricsCard: View {
 struct LyricsWidgetView: View {
     @Environment(\.widgetFamily) private var family
     let entry: LyricsWidgetEntry
+    var carPlay = false
 
     var body: some View {
         content.widgetURL(URL(string: entry.state == nil ? "lyricsdash://start" : "lyricsdash://open"))
@@ -166,7 +167,7 @@ struct LyricsWidgetView: View {
             if let state = entry.state {
                 Group {
                     if entry.live.isEmpty {
-                        LyricsCard(state: state, small: family == .systemSmall)
+                        LyricsCard(state: state, small: family == .systemSmall, carPlayWidget: carPlay)
                     } else {
                         LiveLyricsCard(entry: entry, state: state, small: family == .systemSmall)
                     }
