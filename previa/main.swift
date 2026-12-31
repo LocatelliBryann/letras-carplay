@@ -11,6 +11,7 @@ let samples = [
     state("Open Road Test", "Lyrics Dash", "Back to normal, back to steady", "Seconds ticking, are you ready"),
     state("Coração na Contramão", "Banda de Teste", "Não há distância que não dê pra encurtar", "Então segue a estrada", layout: .big),
     state("Um Título Bem Comprido Para Testar o Corte (Ao Vivo em Joinville)", "Artista Com Nome Longo e Convidado", "Uma linha bem longa para testar como a letra se ajusta quando não cabe direito na tela do carro", "E outra linha seguinte também comprida para conferir"),
+    state("Coração na Contramão", "Banda de Teste", "Não há distância que não dê pra encurtar", "Então segue a estrada"),
     state("Curta", "Dupla", "Vai!", "Agora"),
     state("Instrumental no Meio", "Banda de Teste", "", "A próxima linha", instrumental: true),
     state("Sem Letra", "Banda de Teste", "Sem Letra", "No lyrics", .missing),
