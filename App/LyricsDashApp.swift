@@ -427,7 +427,8 @@ struct TimingRow: View {
     @AppStorage("leadMs") private var leadMs = 0
 
     var body: some View {
-        Stepper(value: $leadMs, in: -1000...3000, step: 100) {
+        // Wireless CarPlay can delay the picture or the sound by seconds, so the range is wide both ways.
+        Stepper(value: $leadMs, in: -5000...5000, step: 100) {
             LabeledContent("Timing", value: LyricsTiming.label(leadMs: leadMs))
         }
         .onChange(of: leadMs) { engine.refreshCard() }

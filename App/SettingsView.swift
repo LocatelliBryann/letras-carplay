@@ -81,7 +81,7 @@ struct SettingsView: View {
                     LabeledContent("Home Screen widget", value: LyricsTiming.label(leadMs: widgetLeadMs))
                 }
                 .onChange(of: widgetLeadMs) { engine.refreshCard() }
-                Stepper(value: $carPlayLeadMs, in: 0...5000, step: 100) {
+                Stepper(value: $carPlayLeadMs, in: -5000...5000, step: 100) {
                     LabeledContent("CarPlay widget", value: LyricsTiming.label(leadMs: carPlayLeadMs))
                 }
                 .onChange(of: carPlayLeadMs) { engine.refreshCard() }
@@ -90,7 +90,7 @@ struct SettingsView: View {
             } footer: {
                 Text("Real-time lines change Home Screen and StandBy widget lines exactly on time; turn it off if the widget stops moving. "
                      + "Move each widget earlier or later until its lines change as they're sung. The Lyrics for CarPlay widget "
-                     + "switches lines late, so it usually needs to be earlier.")
+                     + "switches lines late, so it usually needs to be earlier; with wireless CarPlay it may need to be later.")
             }
 
             Section("Help") {
